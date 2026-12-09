@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbindung zu Sonarr",
+        "description": "Gib die URL und den API-Schlüssel deiner Sonarr-Instanz ein.",
+        "data": {
+          "sonarr_url": "Sonarr URL",
+          "sonarr_api_key": "Sonarr API-Schlüssel"
+        }
+      },
+      "add_user": {
+        "title": "Familienmitglied anlegen",
+        "description": "Lege eine Person an, die Serien abonnieren und Benachrichtigungen erhalten soll.",
+        "data": {
+          "label": "Name (z. B. Papa, Mama, Livia)",
+          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
+          "notify": "Handy-Benachrichtigungsdienst",
+          "add_another": "Direkt danach noch eine weitere Person anlegen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Sonarr fehlgeschlagen. Bitte URL und Port prüfen.",
+      "invalid_auth": "Ungültiger Sonarr API-Schlüssel.",
+      "invalid_name": "Bitte einen gültigen Namen eingeben."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add_user": "Person hinzufügen oder aktualisieren",
+          "remove_user": "Person entfernen",
+          "settings": "Sync-Intervall & Webhook-Pfade anzeigen"
+        }
+      },
+      "add_user": {
+        "title": "Person hinzufügen / aktualisieren",
+        "data": {
+          "label": "Name (z. B. Papa, Mama, Livia)",
+          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
+          "notify": "Handy-Benachrichtigungsdienst"
+        }
+      },
+      "remove_user": {
+        "title": "Person entfernen",
+        "data": {
+          "remove_ids": "Personen auswählen"
+        }
+      },
+      "settings": {
+        "title": "Einstellungen & Webhooks",
+        "description": "Trage diese Pfade hinter deiner Home-Assistant-URL in Seerr bzw. Sonarr ein:\n\n• Seerr Webhook: {seerr_webhook}\n• Sonarr Webhook: {sonarr_webhook}",
+        "data": {
+          "scan_interval": "Sonarr-Abruf alle X Minuten"
+        }
+      }
+    }
+  }
+}

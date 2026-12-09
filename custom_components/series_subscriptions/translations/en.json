@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Sonarr",
+        "description": "Enter the URL and API key of your Sonarr instance.",
+        "data": {
+          "sonarr_url": "Sonarr URL",
+          "sonarr_api_key": "Sonarr API Key"
+        }
+      },
+      "add_user": {
+        "title": "Add Family Member",
+        "description": "Add a person who can subscribe to series and receive push notifications.",
+        "data": {
+          "label": "Name (e.g. Dad, Mom, Alex)",
+          "seerr": "Seerr username(s) (comma-separated)",
+          "notify": "Mobile notification service",
+          "add_another": "Add another person right after this"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Sonarr. Please check URL and port.",
+      "invalid_auth": "Invalid Sonarr API key.",
+      "invalid_name": "Please enter a valid name."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add_user": "Add or update person",
+          "remove_user": "Remove person",
+          "settings": "Sync interval & webhook paths"
+        }
+      },
+      "add_user": {
+        "title": "Add / update person",
+        "data": {
+          "label": "Name",
+          "seerr": "Seerr username(s) (comma-separated)",
+          "notify": "Mobile notification service"
+        }
+      },
+      "remove_user": {
+        "title": "Remove person",
+        "data": {
+          "remove_ids": "Select people to remove"
+        }
+      },
+      "settings": {
+        "title": "Settings & Webhooks",
+        "description": "Append these paths to your Home Assistant URL in Seerr and Sonarr:\n\n• Seerr Webhook: {seerr_webhook}\n• Sonarr Webhook: {sonarr_webhook}",
+        "data": {
+          "scan_interval": "Poll Sonarr every X minutes"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "series_subscriptions",
+  "name": "Series Subscriptions (Sonarr & Seerr)",
+  "after_dependencies": ["lovelace"],
+  "codeowners": ["@demrios-de"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "webhook"],
+  "documentation": "https://github.com/demrios-de/ha-series-subscriptions",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/demrios-de/ha-series-subscriptions/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.1.0"
+}
