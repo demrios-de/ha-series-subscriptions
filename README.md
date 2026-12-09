@@ -20,26 +20,37 @@ Genau dafür ist diese Integration entstanden: Jeder in der Familie verwaltet se
 ### Was drin ist
 
 * **Serien-Sync:** Alle Serien samt Poster kommen direkt aus Sonarr. Für jede Person gibt es eigene Schalter (`switch.abo_<name>_<serie>`). Neue Serien tauchen von selbst auf.
-* **Eigene Poster-Karte:** Mit Suchfeld, einstellbaren Spalten und Reihen und grün hinterlegten Abos. Weitere HACS-Karten brauchst du nicht.
+* **Eigene Poster-Karte:** Mit Suchfeld, einstellbaren Spalten und Reihen und grün hinterlegten Abos. Weitere Karten aus Marketplace oder HACS brauchst du nicht.
 * **Auto-Abo über Seerr:** Wer eine Serie anfragt, hat sie auch gleich abonniert.
 * **Push nur für Abonnenten:** Ist eine neue Folge importiert, bekommen nur die Leute eine Nachricht (mit Poster und Episodentitel), die die Serie abonniert haben.
 * **Einrichtung per Oberfläche:** Kein YAML nötig.
 
 ### Voraussetzungen
 
-* Home Assistant **2024.12** oder neuer (das Logo in Home Assistant erscheint ab 2026.3)
+* Home Assistant **2024.12** oder neuer. Den Marketplace gibt es ab 2026.11, davor HACS. Das Logo erscheint ab 2026.3
 * Sonarr mit API-Schlüssel (API v3)
 * Optional Seerr, Overseerr oder Jellyseerr für das Auto-Abo
 * Optional die Home-Assistant-Companion-App für Push-Nachrichten
 
-### Installation über HACS
+### Installation über Marketplace oder HACS
+
+Seit Home Assistant **2026.11** ist HACS als **Marketplace** fest eingebaut. Auf älteren Versionen nutzt du weiter HACS.
+
+**Marketplace (Home Assistant 2026.11 oder neuer)**
+
+1. **Einstellungen → Marketplace** öffnen und oben rechts **Hinzufügen per Link** wählen (englisch *Add from link*).
+2. Unter *GitHub-Link* `demrios-de/ha-series-subscriptions` eintragen und **Hinzufügen** klicken. Wird nach dem Typ gefragt, wähle **Integration**. Für eigene Repositories musst du einmalig dein GitHub-Konto verbinden.
+3. **Series Subscriptions (Sonarr & Seerr)** öffnen und installieren.
+4. Home Assistant neu starten.
+
+**HACS (ältere Versionen)**
 
 1. In **HACS** oben rechts auf `⋮` → **Benutzerdefinierte Repositories**.
 2. `https://github.com/demrios-de/ha-series-subscriptions` mit der Kategorie **Integration** hinzufügen.
 3. **Series Subscriptions (Sonarr & Seerr)** suchen und **Herunterladen**.
 4. Home Assistant neu starten.
 
-Ohne HACS: den Ordner `custom_components/series_subscriptions` nach `/config/custom_components/` kopieren und neu starten.
+Ohne beides: den Ordner `custom_components/series_subscriptions` nach `/config/custom_components/` kopieren und neu starten.
 
 ### Einrichtung
 
@@ -82,7 +93,7 @@ Ohne `user` gibt es oben einen Reiter pro Person. Die ID ist der Name in Kleinbu
 
 ### Alternative: Eigene Karten mit `auto-entities` & `card-mod`
 
-Du bist nicht an die mitgelieferte Karte gebunden. Die Integration legt für jedes Familienmitglied ganz normale Schalter nach dem Schema `switch.abo_<name>_<serie>` an (das Serien-Cover steckt im Attribut `entity_picture`). Du kannst dein Dashboard also genauso mit deinen Lieblingskarten bauen, zum Beispiel mit den HACS-Erweiterungen **auto-entities**, **card-mod** oder **Mushroom Cards**.
+Du bist nicht an die mitgelieferte Karte gebunden. Die Integration legt für jedes Familienmitglied ganz normale Schalter nach dem Schema `switch.abo_<name>_<serie>` an (das Serien-Cover steckt im Attribut `entity_picture`). Du kannst dein Dashboard also genauso mit deinen Lieblingskarten bauen, zum Beispiel mit den Erweiterungen **auto-entities**, **card-mod** oder **Mushroom Cards**.
 
 Hier ein fertiges Beispiel für ein 3er-Raster mit großen Postern und grünem Rahmen bei abonnierten Serien. Ersetze `switch.abo_papa_*` durch den Namen der Person:
 
@@ -159,26 +170,37 @@ That's why this integration exists: everyone manages their own show subscription
 ### Features
 
 * **Series sync:** All shows and posters come straight from Sonarr, with one switch per person and show (`switch.abo_<name>_<series>`). New shows appear on their own.
-* **Built-in poster card:** Search field, configurable columns and rows, green background for subscriptions. No extra HACS cards needed. The card's labels are currently German only.
+* **Built-in poster card:** Search field, configurable columns and rows, green background for subscriptions. No extra cards from Marketplace or HACS needed. The card's labels are currently German only.
 * **Auto-subscribe via Seerr:** Request a show and you're subscribed.
 * **Push for subscribers only:** When a new episode is imported, only subscribers get a notification with poster and episode title. The notification headline is currently German.
 * **UI setup:** No YAML required.
 
 ### Requirements
 
-* Home Assistant **2024.12** or newer (the logo shows up from 2026.3)
+* Home Assistant **2024.12** or newer. The Marketplace exists from 2026.11, HACS before that. The logo shows up from 2026.3
 * Sonarr with API key (API v3)
 * Optional: Seerr, Overseerr or Jellyseerr for auto-subscribe
 * Optional: the Home Assistant Companion app for push notifications
 
-### Installation via HACS
+### Installation via Marketplace or HACS
+
+Since Home Assistant **2026.11**, HACS is built in as the **Marketplace**. On older versions keep using HACS.
+
+**Marketplace (Home Assistant 2026.11 or newer)**
+
+1. Open **Settings → Marketplace** and choose **Add from link** in the upper right.
+2. Enter `demrios-de/ha-series-subscriptions` under *GitHub link* and click **Add**. If asked for the type, choose **Integration**. You need to connect your GitHub account once for custom repositories.
+3. Open **Series Subscriptions (Sonarr & Seerr)** and install it.
+4. Restart Home Assistant.
+
+**HACS (older versions)**
 
 1. In **HACS**, click `⋮` → **Custom repositories**.
 2. Add `https://github.com/demrios-de/ha-series-subscriptions` as **Integration**.
 3. Search for **Series Subscriptions (Sonarr & Seerr)** and **Download**.
 4. Restart Home Assistant.
 
-Without HACS: copy `custom_components/series_subscriptions` to `/config/custom_components/` and restart.
+Without either: copy `custom_components/series_subscriptions` to `/config/custom_components/` and restart.
 
 ### Setup
 
@@ -221,7 +243,7 @@ Without `user` there is one tab per person. The ID is the lowercase name; specia
 
 ### Alternative: build your own cards with `auto-entities` & `card-mod`
 
-You're not tied to the built-in card. The integration creates regular switches named `switch.abo_<name>_<series>` for every family member (the cover art is in the `entity_picture` attribute), so you can build your dashboard with your favourite cards, for example the HACS add-ons **auto-entities**, **card-mod** or **Mushroom Cards**.
+You're not tied to the built-in card. The integration creates regular switches named `switch.abo_<name>_<series>` for every family member (the cover art is in the `entity_picture` attribute), so you can build your dashboard with your favourite cards, for example the add-ons **auto-entities**, **card-mod** or **Mushroom Cards**.
 
 A ready-made example: a 3-column grid with large posters and a green border for subscribed shows. Replace `switch.abo_papa_*` with the person's name:
 
