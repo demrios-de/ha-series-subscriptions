@@ -9,12 +9,20 @@
           "sonarr_api_key": "Sonarr API-Schlüssel"
         }
       },
+      "seerr": {
+        "title": "Verbindung zu Seerr (optional)",
+        "description": "Gib URL und API-Schlüssel von Seerr, Overseerr oder Jellyseerr ein, um Benutzer aus einer Liste auszuwählen. Lass beide Felder leer, um das zu überspringen.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API-Schlüssel (Einstellungen → Allgemein)"
+        }
+      },
       "add_user": {
         "title": "Familienmitglied anlegen",
         "description": "Lege eine Person an, die Serien abonnieren und Benachrichtigungen erhalten soll.",
         "data": {
-          "label": "Name (z. B. Papa, Mama, Livia)",
-          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
+          "label": "Name (z. B. Anna, Ben)",
+          "seerr": "Seerr-Benutzer",
           "notify": "Handy-Benachrichtigungsdienst",
           "add_another": "Direkt danach noch eine weitere Person anlegen"
         }
@@ -23,7 +31,10 @@
     "error": {
       "cannot_connect": "Verbindung zu Sonarr fehlgeschlagen. Bitte URL und Port prüfen.",
       "invalid_auth": "Ungültiger Sonarr API-Schlüssel.",
-      "invalid_name": "Bitte einen gültigen Namen eingeben."
+      "invalid_name": "Bitte einen gültigen Namen eingeben.",
+      "seerr_incomplete": "Bitte beide Felder ausfüllen oder beide leer lassen.",
+      "invalid_auth_seerr": "Ungültiger Seerr API-Schlüssel.",
+      "cannot_connect_seerr": "Seerr nicht erreichbar. Bitte URL und Port prüfen."
     }
   },
   "options": {
@@ -32,14 +43,15 @@
         "menu_options": {
           "add_user": "Person hinzufügen oder aktualisieren",
           "remove_user": "Person entfernen",
-          "settings": "Sync-Intervall & Webhook-Pfade anzeigen"
+          "settings": "Sync-Intervall & Webhook-Pfade anzeigen",
+          "seerr": "Seerr-Verbindung"
         }
       },
       "add_user": {
         "title": "Person hinzufügen / aktualisieren",
         "data": {
-          "label": "Name (z. B. Papa, Mama, Livia)",
-          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
+          "label": "Name (z. B. Anna, Ben)",
+          "seerr": "Seerr-Benutzer",
           "notify": "Handy-Benachrichtigungsdienst"
         }
       },
@@ -55,7 +67,20 @@
         "data": {
           "scan_interval": "Sonarr-Abruf alle X Minuten"
         }
+      },
+      "seerr": {
+        "title": "Verbindung zu Seerr (optional)",
+        "description": "Gib URL und API-Schlüssel von Seerr, Overseerr oder Jellyseerr ein, um Benutzer aus einer Liste auszuwählen. Lass beide Felder leer, um das zu überspringen.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API-Schlüssel (Einstellungen → Allgemein)"
+        }
       }
+    },
+    "error": {
+      "seerr_incomplete": "Bitte beide Felder ausfüllen oder beide leer lassen.",
+      "invalid_auth_seerr": "Ungültiger Seerr API-Schlüssel.",
+      "cannot_connect_seerr": "Seerr nicht erreichbar. Bitte URL und Port prüfen."
     }
   }
 }

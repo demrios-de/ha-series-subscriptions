@@ -2,60 +2,85 @@
   "config": {
     "step": {
       "user": {
-        "title": "Verbindung zu Sonarr",
-        "description": "Gib die URL und den API-Schlüssel deiner Sonarr-Instanz ein.",
+        "title": "Connect to Sonarr",
+        "description": "Enter the URL and API key of your Sonarr instance.",
         "data": {
           "sonarr_url": "Sonarr URL",
-          "sonarr_api_key": "Sonarr API-Schlüssel"
+          "sonarr_api_key": "Sonarr API Key"
+        }
+      },
+      "seerr": {
+        "title": "Connect to Seerr (optional)",
+        "description": "Enter the URL and API key of Seerr, Overseerr or Jellyseerr to pick users from a list. Leave both fields empty to skip this.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API key (Settings → General)"
         }
       },
       "add_user": {
-        "title": "Familienmitglied anlegen",
-        "description": "Lege eine Person an, die Serien abonnieren und Benachrichtigungen erhalten soll.",
+        "title": "Add Family Member",
+        "description": "Add a person who can subscribe to series and receive push notifications.",
         "data": {
-          "label": "Name (z. B. Papa, Mama, Livia)",
-          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
-          "notify": "Handy-Benachrichtigungsdienst",
-          "add_another": "Direkt danach noch eine weitere Person anlegen"
+          "label": "Name (e.g. Anna, Ben)",
+          "seerr": "Seerr user(s)",
+          "notify": "Mobile notification service",
+          "add_another": "Add another person right after this"
         }
       }
     },
     "error": {
-      "cannot_connect": "Verbindung zu Sonarr fehlgeschlagen. Bitte URL und Port prüfen.",
-      "invalid_auth": "Ungültiger Sonarr API-Schlüssel.",
-      "invalid_name": "Bitte einen gültigen Namen eingeben."
+      "cannot_connect": "Failed to connect to Sonarr. Please check URL and port.",
+      "invalid_auth": "Invalid Sonarr API key.",
+      "invalid_name": "Please enter a valid name.",
+      "seerr_incomplete": "Please fill in both fields or leave both empty.",
+      "invalid_auth_seerr": "Invalid Seerr API key.",
+      "cannot_connect_seerr": "Could not reach Seerr. Please check URL and port."
     }
   },
   "options": {
     "step": {
       "init": {
         "menu_options": {
-          "add_user": "Person hinzufügen oder aktualisieren",
-          "remove_user": "Person entfernen",
-          "settings": "Sync-Intervall & Webhook-Pfade anzeigen"
+          "add_user": "Add or update person",
+          "remove_user": "Remove person",
+          "settings": "Sync interval & webhook paths",
+          "seerr": "Seerr connection"
         }
       },
       "add_user": {
-        "title": "Person hinzufügen / aktualisieren",
+        "title": "Add / update person",
         "data": {
-          "label": "Name (z. B. Papa, Mama, Livia)",
-          "seerr": "Seerr-Benutzername(n) (kommagetrennt)",
-          "notify": "Handy-Benachrichtigungsdienst"
+          "label": "Name (e.g. Anna, Ben)",
+          "seerr": "Seerr user(s)",
+          "notify": "Mobile notification service"
         }
       },
       "remove_user": {
-        "title": "Person entfernen",
+        "title": "Remove person",
         "data": {
-          "remove_ids": "Personen auswählen"
+          "remove_ids": "Select people to remove"
         }
       },
       "settings": {
-        "title": "Einstellungen & Webhooks",
-        "description": "Trage diese Pfade hinter deiner Home-Assistant-URL in Seerr bzw. Sonarr ein:\n\n• Seerr Webhook: {seerr_webhook}\n• Sonarr Webhook: {sonarr_webhook}",
+        "title": "Settings & Webhooks",
+        "description": "Append these paths to your Home Assistant URL in Seerr and Sonarr:\n\n• Seerr Webhook: {seerr_webhook}\n• Sonarr Webhook: {sonarr_webhook}",
         "data": {
-          "scan_interval": "Sonarr-Abruf alle X Minuten"
+          "scan_interval": "Poll Sonarr every X minutes"
+        }
+      },
+      "seerr": {
+        "title": "Connect to Seerr (optional)",
+        "description": "Enter the URL and API key of Seerr, Overseerr or Jellyseerr to pick users from a list. Leave both fields empty to skip this.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API key (Settings → General)"
         }
       }
+    },
+    "error": {
+      "seerr_incomplete": "Please fill in both fields or leave both empty.",
+      "invalid_auth_seerr": "Invalid Seerr API key.",
+      "cannot_connect_seerr": "Could not reach Seerr. Please check URL and port."
     }
   }
 }

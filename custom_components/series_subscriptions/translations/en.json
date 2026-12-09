@@ -9,12 +9,20 @@
           "sonarr_api_key": "Sonarr API Key"
         }
       },
+      "seerr": {
+        "title": "Connect to Seerr (optional)",
+        "description": "Enter the URL and API key of Seerr, Overseerr or Jellyseerr to pick users from a list. Leave both fields empty to skip this.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API key (Settings → General)"
+        }
+      },
       "add_user": {
         "title": "Add Family Member",
         "description": "Add a person who can subscribe to series and receive push notifications.",
         "data": {
-          "label": "Name (e.g. Dad, Mom, Alex)",
-          "seerr": "Seerr username(s) (comma-separated)",
+          "label": "Name (e.g. Anna, Ben)",
+          "seerr": "Seerr user(s)",
           "notify": "Mobile notification service",
           "add_another": "Add another person right after this"
         }
@@ -23,7 +31,10 @@
     "error": {
       "cannot_connect": "Failed to connect to Sonarr. Please check URL and port.",
       "invalid_auth": "Invalid Sonarr API key.",
-      "invalid_name": "Please enter a valid name."
+      "invalid_name": "Please enter a valid name.",
+      "seerr_incomplete": "Please fill in both fields or leave both empty.",
+      "invalid_auth_seerr": "Invalid Seerr API key.",
+      "cannot_connect_seerr": "Could not reach Seerr. Please check URL and port."
     }
   },
   "options": {
@@ -32,14 +43,15 @@
         "menu_options": {
           "add_user": "Add or update person",
           "remove_user": "Remove person",
-          "settings": "Sync interval & webhook paths"
+          "settings": "Sync interval & webhook paths",
+          "seerr": "Seerr connection"
         }
       },
       "add_user": {
         "title": "Add / update person",
         "data": {
-          "label": "Name",
-          "seerr": "Seerr username(s) (comma-separated)",
+          "label": "Name (e.g. Anna, Ben)",
+          "seerr": "Seerr user(s)",
           "notify": "Mobile notification service"
         }
       },
@@ -55,7 +67,20 @@
         "data": {
           "scan_interval": "Poll Sonarr every X minutes"
         }
+      },
+      "seerr": {
+        "title": "Connect to Seerr (optional)",
+        "description": "Enter the URL and API key of Seerr, Overseerr or Jellyseerr to pick users from a list. Leave both fields empty to skip this.",
+        "data": {
+          "seerr_url": "Seerr URL",
+          "seerr_api_key": "Seerr API key (Settings → General)"
+        }
       }
+    },
+    "error": {
+      "seerr_incomplete": "Please fill in both fields or leave both empty.",
+      "invalid_auth_seerr": "Invalid Seerr API key.",
+      "cannot_connect_seerr": "Could not reach Seerr. Please check URL and port."
     }
   }
 }

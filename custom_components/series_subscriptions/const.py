@@ -6,3 +6,5 @@ CONF_USERS = "users"
 
 CONF_WEBHOOK_SEERR = "webhook_seerr"
 CONF_WEBHOOK_SONARR = "webhook_sonarr"
+CONF_SEERR_URL = "seerr_url"
+CONF_SEERR_API_KEY = "seerr_api_key"

@@ -57,9 +57,10 @@ Ohne beides: den Ordner `custom_components/series_subscriptions` nach `/config/c
 1. **Einstellungen → Geräte & Dienste → + Integration hinzufügen**.
 2. **Series Subscriptions** suchen.
 3. Sonarr-URL (z. B. `http://sonarr.local:8989`) und API-Schlüssel eingeben. Den Schlüssel findest du in Sonarr unter *Settings → General*.
-4. Familienmitglieder anlegen: Name, Seerr-Benutzername(n) und Smartphone. Später geht das über **Konfigurieren**.
+4. Optional: Seerr-URL und API-Schlüssel eintragen (in Seerr unter *Einstellungen → Allgemein*). Dann kannst du die Benutzer gleich aus einer Liste auswählen. Beide Felder leer lassen überspringt den Schritt, die Verbindung lässt sich später über **Konfigurieren → Seerr-Verbindung** nachholen.
+5. Familienmitglieder anlegen: Name, Seerr-Benutzer (Auswahlliste oder Freitext, mehrere sind möglich) und Smartphone. Später geht das über **Konfigurieren**.
 
-Trag den Seerr-Benutzernamen möglichst immer ein, sonst klappt das Auto-Abo für diese Person nicht.
+Trag den Seerr-Benutzer möglichst immer ein, sonst klappt das Auto-Abo für diese Person nicht. Verglichen wird mit dem Anzeigenamen aus Seerr, stimmt etwas nicht, kannst du den Namen auch von Hand eintippen.
 
 ### Webhooks verbinden
 
@@ -207,9 +208,10 @@ Without either: copy `custom_components/series_subscriptions` to `/config/custom
 1. **Settings → Devices & Services → + Add Integration**.
 2. Search for **Series Subscriptions**.
 3. Enter the Sonarr URL (e.g. `http://sonarr.local:8989`) and API key (*Settings → General* in Sonarr).
-4. Add family members: name, Seerr username(s) and phone. You can change them later via **Configure**.
+4. Optional: enter your Seerr URL and API key (in Seerr under *Settings → General*) to pick users from a list. Leave both empty to skip; you can add the connection later via **Configure → Seerr connection**.
+5. Add family members: name, Seerr user(s) (dropdown or free text, several allowed) and phone. You can change them later via **Configure**.
 
-Always fill in the Seerr username, otherwise auto-subscribe won't work for that person.
+Always set the Seerr user, otherwise auto-subscribe won't work for that person. Matching uses the display name from Seerr; if it doesn't match, you can type the name by hand.
 
 ### Webhooks
 
