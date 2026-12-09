@@ -1,19 +1,43 @@
+const TEXTS = {
+  de: {
+    title: "Serien-Abos",
+    search: "Serie suchen …",
+    empty: "Keine Serien gefunden.",
+    description: "Serien pro Person abonnieren",
+    f_title: "Titel",
+    f_columns: "Spalten",
+    f_rows: "Reihen (sichtbar)",
+    f_user: "Nur diese Person (ID, optional)",
+  },
+  en: {
+    title: "Series subscriptions",
+    search: "Search series …",
+    empty: "No series found.",
+    description: "Subscribe to series per person",
+    f_title: "Title",
+    f_columns: "Columns",
+    f_rows: "Rows (visible)",
+    f_user: "Only this person (ID, optional)",
+  },
+};
+let LANG = (navigator.language || "en").slice(0, 2);
+const t = (key) => (TEXTS[LANG] || TEXTS.en)[key];
+
 class SerienAbosCard extends HTMLElement {
   static getStubConfig() {
-    return { title: "Serien-Abos", columns: 4, rows: 3 };
+    return { columns: 4, rows: 3 };
   }
 
   static getConfigForm() {
     const number = { number: { min: 1, max: 12, mode: "box" } };
-    const labels = { title: "Titel", columns: "Spalten", rows: "Reihen (sichtbar)", user: "Nur diese Person (ID, optional)" };
-    return {
+        return {
       schema: [
         { name: "title", selector: { text: {} } },
         { name: "columns", selector: number },
         { name: "rows", selector: number },
         { name: "user", selector: { text: {} } },
       ],
-      computeLabel: (field) => labels[field.name],
+      computeLabel: (field) => t(`f_${field.name}`),
     };
   }
 
@@ -28,6 +52,11 @@ class SerienAbosCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    const lang = String(hass.locale?.language || hass.language || LANG).slice(0, 2);
+    if (lang !== LANG) {
+      LANG = lang;
+      this._signature = null;
+    }
     this._render();
   }
 
@@ -61,7 +90,7 @@ class SerienAbosCard extends HTMLElement {
       <ha-card>
         <h2></h2>
         <div class="tabs"></div>
-        <input type="search" placeholder="Serie suchen …">
+        <input type="search" placeholder="">
         <div class="grid"></div>
       </ha-card>`;
     root.querySelector("input").addEventListener("input", (ev) => {
@@ -96,13 +125,14 @@ class SerienAbosCard extends HTMLElement {
 
     // Nur neu zeichnen, wenn sich an den Abos etwas geändert hat
     const signature = JSON.stringify([
-      user, [...users], list.map((s) => [s.entity_id, s.state, s.attributes.entity_picture, s.attributes.friendly_name]),
+      LANG, user, [...users], list.map((s) => [s.entity_id, s.state, s.attributes.entity_picture, s.attributes.friendly_name]),
     ]);
     if (signature === this._signature) return;
     this._signature = signature;
 
     const $ = (sel) => this.shadowRoot.querySelector(sel);
-    $("h2").textContent = this._config.title ?? "Serien-Abos";
+    $("input").placeholder = t("search");
+    $("h2").textContent = this._config.title ?? t("title");
 
     $(".tabs").replaceChildren(
       ...(this._config.user ? [] : [...users].sort((a, b) => a[1].localeCompare(b[1], "de"))).map(([id, label]) => {
@@ -140,7 +170,7 @@ class SerienAbosCard extends HTMLElement {
     if (!items.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "Keine Serien gefunden.";
+      empty.textContent = t("empty");
       items.push(empty);
     }
     $(".grid").style.setProperty("--columns", Number(this._config.columns) || 4);
@@ -154,7 +184,7 @@ if (!customElements.get("series-subscriptions-card")) {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "series-subscriptions-card",
-    name: "Serien-Abos",
-    description: "Serien pro Person abonnieren",
+    name: "Series Subscriptions",
+    description: "Subscribe to series per person",
   });
 }

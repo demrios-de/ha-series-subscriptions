@@ -27,10 +27,16 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = ["switch"]
 CARD_BASE_URL = "/series_subscriptions_static/series-subscriptions-card.js"
-CARD_URL = f"{CARD_BASE_URL}?v=1.1.0"
+CARD_URL = f"{CARD_BASE_URL}?v=1.1.1"
 
 def generate_webhook_id(kind: str) -> str:
     return f"series_subscriptions_{kind}_{secrets.token_hex(16)}"
+
+def notification_texts(hass: HomeAssistant) -> tuple[str, str, str]:
+    """Titel-Präfix, Standardtext und Fallback-Titel in der Sprache von Home Assistant."""
+    if str(hass.config.language).startswith("de"):
+        return "Neue Folge", "Jetzt verfügbar!", "Neue Folge"
+    return "New episode", "Available now!", "New episode"
 
 def make_slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
@@ -208,7 +214,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         series = data.get("series") or {}
         episodes = data.get("episodes") or []
-        title = series.get("title", "Neue Folge")
+        headline, default_message, fallback_title = notification_texts(hass)
+        title = series.get("title", fallback_title)
         tvdb_id = int(series.get("tvdbId") or 0)
         raw_slug = series.get("titleSlug") or title
         slug = make_slug(raw_slug)
@@ -241,8 +248,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             state = hass.states.get(entity_id)
             if state and state.state == "on":
                 service_data = {
-                    "title": f"Neue Folge: {title}",
-                    "message": ep_text or "Jetzt verfügbar!",
+                    "title": f"{headline}: {title}",
+                    "message": ep_text or default_message,
                 }
                 if poster_url:
                     service_data["data"] = {"image": poster_url}

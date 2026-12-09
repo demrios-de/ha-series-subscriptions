@@ -170,9 +170,9 @@ That's why this integration exists: everyone manages their own show subscription
 ### Features
 
 * **Series sync:** All shows and posters come straight from Sonarr, with one switch per person and show (`switch.abo_<name>_<series>`). New shows appear on their own.
-* **Built-in poster card:** Search field, configurable columns and rows, green background for subscriptions. No extra cards from Marketplace or HACS needed. The card's labels are currently German only.
+* **Built-in poster card:** Search field, configurable columns and rows, green background for subscriptions. No extra cards from Marketplace or HACS needed.
 * **Auto-subscribe via Seerr:** Request a show and you're subscribed.
-* **Push for subscribers only:** When a new episode is imported, only subscribers get a notification with poster and episode title. The notification headline is currently German.
+* **Push for subscribers only:** When a new episode is imported, only subscribers get a notification with poster and episode title.
 * **UI setup:** No YAML required.
 
 ### Requirements
